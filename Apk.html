@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best Student Collection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: 'Inter', sans-serif; margin: 0; padding: 0; }
+    body { background: #C5FBFF; color: #111; line-height: 1.6; }
+    header, footer { text-align: center; padding: 1rem; background: #71FF00; color: #111; }
+    header h1 { font-size: 2rem; }
+    main { max-width: 900px; margin: 1rem auto; padding: 1rem; background: #fff; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+    h2 { color: #4f46e5; margin-bottom: 0.5rem; }
+    hr { border: none; border-top: 2px solid #4f46e5; margin: 1rem 0; }
+    a { color: #4f46e5; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .marquee { overflow: hidden; white-space: nowrap; background: #FAFAFA; padding: 0.5rem; margin-bottom: 1rem; font-weight: bold; }
+    ul { margin-left: 2rem; }
+    .form-group { margin-bottom: 2rem; display: flex; flex-direction: column; }
+    input[type="text"], input[type="number"], select { padding: 0.5rem; border-radius: 5px; border: 1px solid #ccc; font-size: 1rem; }
+    input[type="checkbox"] { margin-right: 0.5rem; }
+    button { background: #4f46e5; color: #fff; border: none; padding: 0.8rem 1.5rem; border-radius: 8px; cursor: pointer; font-size: 1rem; transition: 0.3s; }
+    button:hover { background: #4338ca; }
+    footer { margin-top: 2rem; font-size: 0.9rem; color: #555; }
+  </style>
+</head>
+<body leftmargin="1">
+  <header>
+    <h1>Best Student Collection <small style="font-size:0.8rem;color:grey;">v.1.2</small></h1>
+    <p>Official app for honour students of any class</p>
+  </header>
+
+  <main>
+    <marquee>आज को ताजा खबर: My Server.com released v.1.37! <a href="https://nucleapp.com/app/663352793336edfd4417d81b">Click here</a> to test!</marquee>
+
+    <h2>About Us</h2>
+    <p>Best Student Collection is a group of honour students providing a disciplined interface for learning. Established at <a href="#">Anirudra Sec. School</a> by 9th grader <a href="https://niteshrawats.com.free">Nitesh Rawat</a> in 2082BS.</p>
+
+    <hr>
+
+    <h2>Latest News</h2>
+    <p>Updated Date: 2025 Aug 7</p>
+
+    <hr>
+
+    <h2>Top Lists</h2>
+    <h3>Handwriting | English</h3>
+    <ol>
+      <li>Himal Saud</li>
+      <li>Aayush Saud</li>
+      <li>Anil Bohara</li>
+    </ol>
+
+    <h3>Quiz</h3>
+    <ol>
+      <li>Bijay Dhanuk</li>
+      <li>Hem Raj Bhatt</li>
+      <li>Niraj Rawal</li>
+    </ol>
+
+    <hr>
+
+    <h2>Expert Class Handlers</h2>
+    <ul>
+      <li>Aayush Saud - <small>President</small></li>
+      <li>Nitesh Rawat - <small>Vice-Monitor</small></li>
+      <li>Anil Bohara - <small>Hygiene Monitor</small></li>
+    </ul>
+
+    <hr>
+
+    <marquee>⚠️ Important Notice: App update is required for stable server events!</marquee>
+
+    <h2>Homework Copy Request</h2>
+    <form id="homeworkForm">
+      <div class="form-group">
+        <label>Name:</label>
+        <input type="text" name="name" placeholder="Your Real Name" required>
+      </div>
+      <div class="form-group">
+        <label>Subject:</label>
+        <input type="text" name="subject" placeholder="Subject you need" required>
+      </div>
+      <div class="form-group">
+        <label>Chapter/Unit No:</label>
+        <input type="number" name="chapter" placeholder="Chapter/Unit No" required>
+      </div>
+      <div class="form-group">
+        <label>Page No:</label>
+        <input type="number" name="page" placeholder="Page No" required>
+      </div>
+      <div class="form-group">
+        <label>Type:</label>
+        <label><input type="checkbox" name="type" value="Fair"> Fair</label>
+        <label><input type="checkbox" name="type" value="Rough"> Rough</label>
+      </div>
+      <button type="button" onclick="sendEmail()">Send Request!</button>
+      <p id="message" style="margin-top:0.5rem;"></p>
+    </form>
+  </main>
+
+  <footer>
+    &copy; Nitesh Rawat | Roll no: 2 | Developer
+  </footer>
+
+  <script>
+    emailjs.init("YOUR_PUBLIC_KEY"); // Replace with your EmailJS public key
+
+    function sendEmail() {
+      const form = document.getElementById('homeworkForm');
+      const messageEl = document.getElementById('message');
+
+      const formData = {
+        to_email: "niteshrawat45252@gmail.com",
+        name: form.name.value,
+        subject: form.subject.value,
+        chapter: form.chapter.value,
+        page: form.page.value,
+        type: Array.from(form.querySelectorAll('input[name="type"]:checked')).map(el => el.value).join(", ")
+      };
+
+      emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", formData)
+        .then(() => {
+          messageEl.textContent = "Email sent successfully!";
+          messageEl.style.color = "green";
+          form.reset();
+        })
+        .catch(err => {
+          messageEl.textContent = "Failed to send email. Try again!";
+          messageEl.style.color = "red";
+          console.error(err);
+        });
+    }
+  </script>
+</body>
+</html>
